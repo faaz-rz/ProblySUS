@@ -1,7 +1,12 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 
-const UrlInput = ({ onAnalyze, loading }) => {
-    const [url, setUrl] = useState('')
+const UrlInput = ({ onAnalyze, loading, initialUrl }) => {
+    const [url, setUrl] = useState(initialUrl || '')
+
+    // Update when initialUrl changes (deep-link from extension)
+    useEffect(() => {
+        if (initialUrl) setUrl(initialUrl)
+    }, [initialUrl])
 
     const handleSubmit = (e) => {
         e.preventDefault()

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ProblySUS Scanner</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+
+<body>
+  <!-- Header -->
+  <div class="header">
+    <div class="logo">
+      <span class="logo-icon">🛡️</span>
+      <span class="logo-text">ProblySUS</span>
+    </div>
+    <div class="status-dot" id="serverStatus" title="Backend status"></div>
+  </div>
+
+  <!-- Current URL -->
+  <div class="url-bar" id="urlBar">
+    <span class="url-icon">🔗</span>
+    <span class="url-text" id="currentUrl">Detecting...</span>
+  </div>
+
+  <!-- Scan Button -->
+  <button class="scan-btn" id="scanBtn">
+    <span class="scan-icon">🔍</span>
+    <span class="scan-label">Scan This Site</span>
+  </button>
+
+  <!-- Loading State -->
+  <div class="loading hidden" id="loading">
+    <div class="spinner"></div>
+    <p class="loading-text">Analyzing website...</p>
+    <p class="loading-sub">Running 10 security checks</p>
+  </div>
+
+  <!-- Results -->
+  <div class="results hidden" id="results">
+    <!-- Score Circle -->
+    <div class="score-section">
+      <div class="score-ring" id="scoreRing">
+        <svg viewBox="0 0 100 100">
+          <circle class="score-bg" cx="50" cy="50" r="42" />
+          <circle class="score-fill" id="scoreFill" cx="50" cy="50" r="42" />
+        </svg>
+        <div class="score-value" id="scoreValue">0</div>
+      </div>
+      <div class="score-label" id="scoreLabel">SCANNING</div>
+      <div class="score-recommendation" id="scoreRecommendation"></div>
+    </div>
+
+    <!-- Quick Stats -->
+    <div class="stats-grid" id="statsGrid"></div>
+
+    <!-- Tab Bar -->
+    <div class="tab-bar" id="tabBar">
+      <button class="tab active" data-tab="findings">🛡️ Findings</button>
+      <button class="tab" data-tab="behavior">🔍 Behavior</button>
+      <button class="tab" data-tab="network">🌐 Network</button>
+      <button class="tab" data-tab="privacy">🔒 Privacy</button>
+    </div>
+
+    <!-- Tab Content -->
+    <div class="tab-content" id="tabContent">
+      <!-- Findings Tab -->
+      <div class="tab-panel active" id="panel-findings">
+        <ul class="reasons-list" id="reasonsList"></ul>
+      </div>
+
+      <!-- Behavior Tab -->
+      <div class="tab-panel" id="panel-behavior">
+        <div id="behaviorContent"></div>
+      </div>
+
+      <!-- Network Tab -->
+      <div class="tab-panel" id="panel-network">
+        <div id="networkContent"></div>
+        <div id="trackerContent" style="margin-top: 10px;"></div>
+      </div>
+
+      <!-- Privacy Tab -->
+      <div class="tab-panel" id="panel-privacy">
+        <div id="privacyContent"></div>
+      </div>
+    </div>
+
+    <!-- Open in ProblySUS -->
+    <a class="open-web" id="openWebLink" href="#" target="_blank">
+      Open full analysis in ProblySUS ↗
+    </a>
+  </div>
+
+  <!-- Error State -->
+  <div class="error hidden" id="error">
+    <span class="error-icon">⚠️</span>
+    <p class="error-text" id="errorText">Could not reach ProblySUS server</p>
+    <p class="error-sub">Make sure the backend is running on localhost:5000</p>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+
+</html>
